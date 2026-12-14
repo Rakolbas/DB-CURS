@@ -73,6 +73,8 @@ INSERT INTO Customer VALUES
 (3, 'Сидоров Алексей', '79003334455', 'alex@mail.com', '2026-03-20'),
 (4, 'Смирнова Анна', '79004445566', 'anna@mail.com', '2026-04-05'),
 (5, 'Козлов Дмитрий', '79005556677', 'dima@mail.com', '2026-05-12');
+INSERT INTO Customer VALUES
+(6, 'Андрей Смирнов', '79006667788', 'andrey@mail.com', '2026-03-25');
 
 INSERT INTO Job VALUES
 (1, 'Директор'),
@@ -116,10 +118,57 @@ INSERT INTO Car VALUES
 (6, 6, 'Белый', 2025, 3500000, 'Reserved', 'Sedan'),
 (7, 1, 'Серебристый', 2022, 6000000, 'Available', 'SUV'),
 (8, 4, 'Черный', 2023, 3800000, 'Sold', 'Sedan');
-
+INSERT INTO Car VALUES
+(9, 1, 'Красный', 2024, 7500000, 'Available', 'SUV'),
+(10, 1, 'Синий', 2024, 7500000, 'Available', 'SUV');
+INSERT INTO Car VALUES
+(11, 4, 'Зеленый', 2024, 4000000, 'Available', 'Sedan'),
+(12, 4, 'Синий', 2024, 4000000, 'Available', 'Sedan'),
+(13, 4, 'Бордовый', 2024, 4000000, 'Available', 'Sedan'),
+(14, 4, 'Серебристый', 2024, 4000000, 'Available', 'Sedan');
 INSERT INTO Sale VALUES
 (1, 1, 2, 1, '2026-06-01', 7500000, 'Card'),
 (2, 2, 3, 2, '2026-06-05', 9000000, 'Credit'),
 (3, 3, 2, 4, '2026-06-10', 4000000, 'Cash'),
 (4, 4, 3, 8, '2026-06-15', 3800000, 'Card'),
 (5, 5, 2, 3, '2026-06-20', 6500000, 'Lease');
+
+1
+
+SELECT EXTRACT(MONTH FROM date_reg), COUNT(*)
+FROM Customer
+GROUP BY EXTRACT(MONTH FROM date_reg)
+ORDER BY COUNT(*) DESC
+LIMIT 1;
+2
+
+SELECT Brand.name, COUNT(Model.id_model)
+FROM Brand
+LEFT JOIN Model ON Brand.id_brand = Model.id_brand
+GROUP BY Brand.name;
+
+3
+
+SELECT AVG(cnt)
+FROM (
+    SELECT COUNT(*) AS cnt
+    FROM Car
+    GROUP BY color
+);
+
+4
+
+SELECT car.id_model, COUNT(Sale.id_sale)
+FROM Car
+LEFT JOIN Sale ON Car.id_car = Sale.id_car
+GROUP BY Car.id_car
+ORDER BY COUNT(Sale.id_sale) ASC
+LIMIT 1;
+
+5
+
+SELECT id_car, price
+FROM Car
+WHERE status = 'Available'
+ORDER BY price DESC
+LIMIT 1;
